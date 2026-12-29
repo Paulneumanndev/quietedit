@@ -1,0 +1,50 @@
+name: watch
+
+on:
+  schedule:
+    - cron: "17 5,17 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [pages.toml, "data/**", "quietedit/**", .github/workflows/watch.yml]
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet .
+      - name: Visit the pages
+        run: quietedit check
+      - name: Save what was found
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || { git commit -m "Visit $(date -u +%F)" && git pull --rebase --quiet && git push; }
+      - run: >
+          quietedit build
+          --base "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          --repo "https://github.com/${{ github.repository }}"
+          --imprint "${{ vars.IMPRINT_URL }}"
+          --privacy "${{ vars.PRIVACY_URL }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

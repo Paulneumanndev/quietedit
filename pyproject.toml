@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quietedit"
+version = "0.1.0"
+description = "Notice when published pages change their facts: figures, quotes, names and negations. Watches pages on GitHub Actions, reads past edits from the Internet Archive."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Paul Neumann" }]
+keywords = ["change-detection", "journalism", "data-journalism", "monitoring", "wayback-machine", "fact-checking", "diff", "transparency", "newsdiffs"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Linguistic",
+  "Topic :: Internet :: WWW/HTTP",
+  "Environment :: Console",
+]
+dependencies = ["factdiff>=0.1.1", "certifi"]
+
+[project.urls]
+Homepage = "https://github.com/Paulneumanndev/quietedit"
+Source = "https://github.com/Paulneumanndev/quietedit"
+Issues = "https://github.com/Paulneumanndev/quietedit/issues"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+quietedit = "quietedit.cli:main"
+
+[tool.setuptools]
+packages = ["quietedit"]

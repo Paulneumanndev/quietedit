@@ -1,0 +1,69 @@
+# The pages quietedit visits. The text of every page is stored in this repository, so only
+# pages in the public domain or under an open licence belong here.
+#
+# history = read archived versions from this date on (used by "quietedit backfill")
+# start, end = regular expressions: read from / stop at the first line that matches
+# ignore = regular expression: leave out lines that match
+
+[[page]]
+id = "cdc-vaccines-autism"
+name = "Autism and vaccines"
+source = "CDC, United States"
+url = "https://www.cdc.gov/vaccine-safety/about/autism.html"
+history = "2024-08-01"
+
+[[page]]
+id = "cdc-bird-flu"
+name = "Bird flu: current situation"
+source = "CDC, United States"
+url = "https://www.cdc.gov/bird-flu/situation-summary/index.html"
+history = "2025-01-01"
+
+[[page]]
+id = "fda-thimerosal"
+name = "Thimerosal and vaccines"
+source = "FDA, United States"
+url = "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/thimerosal-and-vaccines"
+history = "2024-08-01"
+
+[[page]]
+id = "epa-climate-causes"
+name = "Causes of climate change"
+source = "EPA, United States"
+url = "https://www.epa.gov/climatechange-science/causes-climate-change"
+history = "2024-08-01"
+
+[[page]]
+id = "epa-ghg-sources"
+name = "Sources of greenhouse gas emissions"
+source = "EPA, United States"
+url = "https://www.epa.gov/ghgemissions/sources-greenhouse-gas-emissions"
+history = "2024-08-01"
+
+[[page]]
+id = "nasa-climate-evidence"
+name = "Evidence of climate change"
+source = "NASA, United States"
+url = "https://science.nasa.gov/climate-change/evidence/"
+history = "2024-08-01"
+
+[[page]]
+id = "nasa-climate-causes"
+name = "The causes of climate change"
+source = "NASA, United States"
+url = "https://science.nasa.gov/climate-change/causes/"
+history = "2024-08-01"
+
+[[page]]
+id = "govuk-eta"
+name = "Electronic travel authorisation"
+source = "GOV.UK, United Kingdom"
+url = "https://www.gov.uk/eta"
+history = "2025-01-01"
+
+[[page]]
+id = "govuk-minimum-wage"
+name = "National minimum wage rates"
+source = "GOV.UK, United Kingdom"
+url = "https://www.gov.uk/national-minimum-wage-rates"
+history = "2025-01-01"
