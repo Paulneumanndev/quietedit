@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quietedit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Notice when published pages change their facts: figures, quotes, names and negations. Watches pages on GitHub Actions, reads past edits from the Internet Archive."
 readme = "README.md"
 license = "MIT"

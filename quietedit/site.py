@@ -82,11 +82,12 @@ def _entry(r: dict, i: int) -> str:
     if r.get("old_version"):
         links = (f'<p><a href="{escape(r["old_version"])}">Before</a> and '
                  f'<a href="{escape(r["new_version"])}">after</a> in the Internet Archive</p>')
+    note = NOTE[r["noted"]]
     same = r["before"][:10] == r["after"][:10]
     when = f"on <strong>{day(r['after'])}</strong>" if same else \
         f"between <strong>{day(r['before'])}</strong> and <strong>{day(r['after'])}</strong>"
     return (f'<article class="entry" id="c{i}"><div class="when"><p>{escape(r["source"])}</p><p>Changed {when}</p>'
-            f'<p>{NOTE[r['noted']]}</p>{links}</div><div><h3><a href="{escape(r["url"])}">{escape(r["name"])}</a></h3>'
+            f'<p>{note}</p>{links}</div><div><h3><a href="{escape(r["url"])}">{escape(r["name"])}</a></h3>'
             f'<ul class="ch">{"".join(items[:SHOW])}</ul>{more}</div></article>')
 
 
